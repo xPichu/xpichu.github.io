@@ -11,8 +11,12 @@
   * { box-sizing:border-box; }
   body { margin:0; font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
   main { max-width:720px; margin:0 auto; padding:48px 20px 32px; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
   h1 { margin:0 0 4px; font-size:32px; }
   .lead { margin:0 0 32px; color:var(--muted); }
+  .lang { display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; flex:none; margin-top:6px; }
+  .lang button { border:0; background:transparent; color:var(--muted); font:600 13px/1 inherit; padding:7px 12px; cursor:pointer; }
+  .lang button[aria-pressed="true"] { background:var(--accent); color:#fff; }
   .game { display:flex; gap:16px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:16px; }
   .game img { width:84px; height:84px; border-radius:20px; flex:none; }
   .game h2 { margin:0 0 4px; font-size:19px; }
@@ -27,40 +31,48 @@
 </head>
 <body>
 <main>
-  <h1>xPichu Games</h1>
-  <p class="lead">Small, handmade mobile games and apps.</p>
+  <header>
+    <div>
+      <h1>xPichu Games</h1>
+      <p class="lead" data-i18n="lead">Small, handmade mobile games and apps.</p>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Dil">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+    </div>
+  </header>
 
   <section class="game">
-    <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/87/d0/e8/87d0e857-b736-3146-6130-758ffb64cb34/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="Sky Tree: Magic Forest icon">
+    <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/87/d0/e8/87d0e857-b736-3146-6130-758ffb64cb34/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="Sky Tree: Magic Forest">
     <div>
       <h2>Sky Tree: Magic Forest</h2>
-      <p>Grow a magical tree up into the sky, open branches full of animals and plant new forests.</p>
+      <p data-i18n="skytree">Grow a magical tree up into the sky, open branches full of animals and plant new forests.</p>
       <div class="links">
         <a href="https://apps.apple.com/app/id6842568288">App Store</a>
-        <a href="/skytreetycoon-privacy/">Privacy Policy</a>
+        <a href="/skytreetycoon-privacy/" data-i18n="privacy">Privacy Policy</a>
       </div>
     </div>
   </section>
 
   <section class="game">
-    <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4f/c5/b4/4fc5b4ac-6886-d51d-1491-df96cf6066fa/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="ER Shift: Doctor Simulator icon">
+    <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4f/c5/b4/4fc5b4ac-6886-d51d-1491-df96cf6066fa/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="ER Shift: Doctor Simulator">
     <div>
       <h2>ER Shift: Doctor Simulator</h2>
-      <p>Duktur Yok Mu!</p>
+      <p data-i18n="ershift">A fun, cartoon-style emergency room doctor simulator. (Duktur Yok Mu!)</p>
       <div class="links">
         <a href="https://apps.apple.com/app/id6840057049">App Store</a>
-        <a href="/dukturyokmu-privacy/">Privacy Policy</a>
+        <a href="/dukturyokmu-privacy/" data-i18n="privacy">Privacy Policy</a>
       </div>
     </div>
   </section>
 
   <section class="game">
-    <img src="img/hive-watch.png" alt="Hive Watch icon">
+    <img src="img/hive-watch.png" alt="Hive Watch">
     <div>
-      <h2>Hive Watch: Bee Defense <span class="badge">Coming soon</span></h2>
-      <p>Merge bees and defend the hive in a cozy tower defense game.</p>
+      <h2>Hive Watch: Bee Defense <span class="badge" data-i18n="soon">Coming soon</span></h2>
+      <p data-i18n="hive">Merge bees and defend the hive in a cozy tower defense game.</p>
       <div class="links">
-        <a href="/hive-watch-privacy/">Privacy Policy</a>
+        <a href="/hive-watch-privacy/" data-i18n="privacy">Privacy Policy</a>
       </div>
     </div>
   </section>
@@ -68,15 +80,50 @@
   <section class="game">
     <div class="tile" aria-hidden="true">VADEM</div>
     <div>
-      <h2>VADEM <span class="badge">Coming soon</span></h2>
-      <p>Every payment, on time.</p>
+      <h2>VADEM <span class="badge" data-i18n="soon">Coming soon</span></h2>
+      <p data-i18n="vadem">Every payment, on time.</p>
       <div class="links">
-        <a href="/vadem-legal/">Privacy Policy &amp; Terms</a>
+        <a href="/vadem-legal/" data-i18n="privacyTerms">Privacy Policy &amp; Terms</a>
       </div>
     </div>
   </section>
 
   <footer>© 2026 xPichu Games</footer>
 </main>
+<script>
+  const T = {
+    en: {
+      lead: 'Small, handmade mobile games and apps.',
+      skytree: 'Grow a magical tree up into the sky, open branches full of animals and plant new forests.',
+      ershift: 'A fun, cartoon-style emergency room doctor simulator. (Duktur Yok Mu!)',
+      hive: 'Merge bees and defend the hive in a cozy tower defense game.',
+      vadem: 'Every payment, on time.',
+      soon: 'Coming soon',
+      privacy: 'Privacy Policy',
+      privacyTerms: 'Privacy Policy & Terms',
+    },
+    tr: {
+      lead: 'Küçük, el yapımı mobil oyunlar ve uygulamalar.',
+      skytree: 'Sihirli ağacını gökyüzüne kadar büyüt, hayvanlarla dolu dallar aç ve yeni ormanlar dik.',
+      ershift: 'Eğlenceli, çizgi film tarzı bir acil servis doktor simülasyonu. (Duktur Yok Mu!)',
+      hive: 'Arıları birleştir ve sevimli bir kule savunması oyununda kovanı koru.',
+      vadem: 'Her ödeme, zamanında.',
+      soon: 'Yakında',
+      privacy: 'Gizlilik Politikası',
+      privacyTerms: 'Gizlilik Politikası ve Koşullar',
+    },
+  };
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = T[lang][el.dataset.i18n]; });
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    document.querySelector('meta[name=description]').content = 'xPichu Games: ' + T[lang].lead;
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(T[saved] ? saved : ((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en'));
+</script>
 </body>
 </html>
