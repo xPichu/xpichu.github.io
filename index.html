@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>xPichu Games</title>
-<meta name="description" content="xPichu Games: small, handmade mobile games.">
+<meta name="description" content="xPichu Games: small, handmade mobile games and apps.">
 <style>
   :root { color-scheme: light dark; --bg:#f5f7fb; --card:#fff; --text:#1d2433; --muted:#5d6678; --accent:#2f80ed; --line:#e3e7ef; }
   @media (prefers-color-scheme: dark) { :root { --bg:#12151c; --card:#1b1f29; --text:#e8ebf2; --muted:#9aa3b5; --accent:#6aa8ff; --line:#2a303d; } }
@@ -19,13 +19,16 @@
   .game p { margin:0 0 8px; color:var(--muted); font-size:14px; }
   .links a { color:var(--accent); text-decoration:none; font-size:14px; margin-right:14px; white-space:nowrap; }
   .links a:hover { text-decoration:underline; }
+  .badge { display:inline-block; font-size:12px; font-weight:600; color:#a15c00; background:#ffe9c2; border-radius:999px; padding:1px 8px; margin-left:6px; vertical-align:middle; }
+  @media (prefers-color-scheme: dark) { .badge { color:#ffcf7a; background:#3d2d10; } }
+  .tile { width:84px; height:84px; border-radius:20px; flex:none; display:grid; place-items:center; background:linear-gradient(135deg,#2f80ed,#27ae60); color:#fff; font-weight:800; font-size:17px; letter-spacing:.5px; }
   footer { margin-top:32px; color:var(--muted); font-size:13px; }
 </style>
 </head>
 <body>
 <main>
   <h1>xPichu Games</h1>
-  <p class="lead">Small, handmade mobile games.</p>
+  <p class="lead">Small, handmade mobile games and apps.</p>
 
   <section class="game">
     <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/87/d0/e8/87d0e857-b736-3146-6130-758ffb64cb34/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="Sky Tree: Magic Forest icon">
@@ -47,6 +50,28 @@
       <div class="links">
         <a href="https://apps.apple.com/app/id6840057049">App Store</a>
         <a href="/dukturyokmu-privacy/">Privacy Policy</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="game">
+    <img src="img/hive-watch.png" alt="Hive Watch icon">
+    <div>
+      <h2>Hive Watch: Bee Defense <span class="badge">Coming soon</span></h2>
+      <p>Merge bees and defend the hive in a cozy tower defense game.</p>
+      <div class="links">
+        <a href="/hive-watch-privacy/">Privacy Policy</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="game">
+    <div class="tile" aria-hidden="true">VADEM</div>
+    <div>
+      <h2>VADEM <span class="badge">Coming soon</span></h2>
+      <p>Every payment, on time.</p>
+      <div class="links">
+        <a href="/vadem-legal/">Privacy Policy &amp; Terms</a>
       </div>
     </div>
   </section>
